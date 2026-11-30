@@ -1,6 +1,6 @@
 ---
 description: Merge and publish - merge a pull request (or branch) into master, which Netlify deploys to avega.dev, and push
-argument-hint: "[pull request number or branch]  (defaults to the current branch)"
+argument-hint: "[pull request number or branch]  (defaults to the current branch)  or `backlog` for only the backlog queue"
 ---
 
 Merge and publish. Target: `$ARGUMENTS` (a pull request number like `12`, a branch name, or empty for the current branch).
@@ -10,6 +10,8 @@ Merge and publish. Target: `$ARGUMENTS` (a pull request number like `12`, a bran
 The owner typing `/mp` is the approval to merge, publish and push this pull request or branch. Stop and report at the first step that fails; never skip one. This is meant to run in the **avega.dev - Main live** session (the one session that touches `master`).
 
 Publishing = merging into `master`: Netlify builds `master` and deploys it to https://avega.dev (domain at Namecheap, DNS and hosting on Netlify). The default branch is `master` today (it may be renamed `main` later; if `origin/master` doesn't exist, use `main` everywhere below).
+
+**Backlog queue.** After the push, if a pull request with head `docs/backlog-queue` is open, fold it into `master` too, as the global `/mp` rules say ("Fold in the backlog queue"): docs only, no test results, no version, no republish. `/mp backlog` runs only that fold. Name the items it added in the report.
 
 1. **Find the branch.** For a pull request number, read it with `gh pr view <n> -R KKira/KKira.github.io --json number,title,headRefName,state,url,body` (it must be open) and use its branch: `git fetch origin` and check the branch out locally from `origin/<branch>`. Otherwise use the branch given, or the current one. It must not be `master`. If there are uncommitted changes in this checkout, list them and stop.
 2. **Save the test results** (pull requests only). From the description read in step 1, list the owner's checklist ("How to test" / "How to check"): which boxes are ticked and which aren't. If any are unticked, show them and ask the owner whether to merge anyway; stop if they say wait. Then post the results as a comment, so they survive any later change to the description: `gh pr comment <n> -R KKira/KKira.github.io --body "Tested by the owner: ✓ 1, 2, 3 · not ticked: 4 (merged anyway)"`. Skip this when the description has no checklist or says there is nothing to see, and say so.
