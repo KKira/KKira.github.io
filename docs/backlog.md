@@ -11,7 +11,9 @@ Add items with `/backlog <idea>` and start work on one with `/startb <number>` i
 - 1.5 Release notes popup: clicking the version badge opens the notes per version, newest first; closes with ×, Esc or a click outside. Notes live in one file in the repo, and `/mp` updates it on each release. Reference: Ekeko's `#ver` button and popup.
 
 ## 2. CV
-- 2.1 Add GitHub and LinkedIn links to the CV.
+- 2.1 LinkedIn in the site-wide socials: add `https://www.linkedin.com/in/alberto-vega-04463a86/` to `socials` in `src/config/site.ts` (after GitHub), a hand-written `linkedin` icon in `src/components/Icon.astro` (simple-icons has none) and `'linkedin'` in `SocialIcon`. Check the URL opens the right profile. Design: `docs/design/2-cv.md`.
+- 2.2 GitHub and LinkedIn buttons on `/cv`: ghost buttons with brand icon in the `.actions` row after the PDF buttons, opening in a new tab, URLs read from `socials` (needs 2.1). Design: `docs/design/2-cv.md`.
+- 2.3 Refresh the CV PDF: remove the phone number and street address (city only), update the old Concordia email, and make GitHub, LinkedIn and avega.dev clickable links. The owner re-exports it from the CV's source document; the session swaps `public/cv/avega_cv.pdf`.
 
 ## 3. Portfolio
 
