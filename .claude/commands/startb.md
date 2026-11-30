@@ -12,7 +12,7 @@ This command only **starts** the session. It changes no files, makes no branch h
 The default branch is `master` today (it may be renamed `main` later; if `origin/master` doesn't exist, use `origin/main` everywhere below).
 
 1. **Number given?** If there is no number, ask the owner which item and stop.
-2. **Read the item from the latest `master`.** `git fetch origin --prune`, then read `docs/backlog.md` from `origin/master` (`git show origin/master:docs/backlog.md`; in Git Bash put `MSYS_NO_PATHCONV=1` in front). Find the line `- <number> ...` and the indented lines under it.
+2. **Read the item from the latest `master`.** `git fetch origin --prune`, then read `docs/backlog.md` from `origin/master` (`git show origin/master:docs/backlog.md`; in Git Bash put `MSYS_NO_PATHCONV=1` in front). Find the line `- <number> ...` and the indented lines under it. If it isn't there, read `origin/docs/backlog-queue:docs/backlog.md` too (when that branch exists): items still waiting in the backlog queue pull request can be started (global rule "One rolling backlog pull request" in `~/.claude/CLAUDE.md`).
    - Not found: say so, list the closest numbers in that section, and stop.
    - Marked `Done (vX)`: say it is done and ask whether to start anyway (for example to finish a "Still to do" part). Stop until the owner answers. `Partly done` items are fine: the task is the part still to do.
 3. **Build the branch name** `<type>/<n-n-short-topic>` (the rules in `/createb`):
