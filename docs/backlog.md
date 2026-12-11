@@ -27,7 +27,10 @@ Add items with `/backlog <idea>` and start work on one with `/startb <number>` i
 - 6.1 Music page: add tracks (SoundCloud, Spotify or YouTube embeds, or audio files).
 
 ## 7. Hobbies (food, manga, streaming)
-- 7.1 Improve the Food page.
+- 7.1 Own `/food` page: move the "A spice of nom" gallery off `/hobbies` into `src/pages/food.astro`, fed by a new `food` content collection (`src/content/food/<dish>.md`: `title`, `photo`, optional `cuisine`, `date`, `order`; the body is an optional story with an optional `## Ingredients` / `## Steps` recipe). Create one stub file per existing photo, keeping today's order. `/hobbies` keeps a strip of 4–6 dishes with a "See all food" link. Design: `docs/design/7-hobbies.md`.
+- 7.2 Dish viewer on `/food`: tapping a photo opens it large with the name, cuisine, date and story/recipe beside it (on phones, photo on top and text below). Previous/next arrows, swipe on phones, and close with ×, Esc, a click outside or Back. Works as plain links without JS (needs 7.1). Design: `docs/design/7-hobbies.md`.
+- 7.3 Shareable dish links: opening a dish sets `/food#<dish>`, and loading that URL opens the dish (needs 7.2). Design: `docs/design/7-hobbies.md`.
+- 7.4 Owner content: real dish names, and stories and recipes where wanted, in the `src/content/food/*.md` stubs (needs 7.1).
 
 ## 8. Journal
 
