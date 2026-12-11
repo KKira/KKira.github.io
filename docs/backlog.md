@@ -27,6 +27,7 @@ Add items with `/backlog <idea>` and start work on one with `/startb <number>` i
 - 6.1 Music page: add tracks (SoundCloud, Spotify or YouTube embeds, or audio files).
 
 ## 7. Hobbies (food, manga, streaming)
+- 7.1 Improve the Food page.
 
 ## 8. Journal
 
