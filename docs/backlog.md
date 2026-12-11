@@ -16,6 +16,7 @@ Add items with `/backlog <idea>` and start work on one with `/startb <number>` i
 - 2.3 Refresh the CV PDF: remove the phone number and street address (city only), update the old Concordia email, and make GitHub, LinkedIn and avega.dev clickable links. The owner re-exports it from the CV's source document; the session swaps `public/cv/avega_cv.pdf`.
 
 ## 3. Portfolio
+- 3.1 Make the Portfolio page.
 
 ## 4. Games
 
